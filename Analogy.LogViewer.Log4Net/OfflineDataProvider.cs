@@ -33,8 +33,7 @@ namespace Analogy.LogViewer.Log4Net
 
         public override (Color BackgroundColor, Color ForegroundColor) GetColorForMessage(IAnalogyLogMessage logMessage)
             => (Color.Empty, Color.Empty);
-        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, CancellationToken token,
-            ILogMessageCreatedHandler messagesHandler)
+        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, ILogMessageCreatedHandler messagesHandler, CancellationToken token)
         {
             List<IAnalogyLogMessage> messages = await Parser.ParseLog(fileName, token, messagesHandler);
             return messages;
